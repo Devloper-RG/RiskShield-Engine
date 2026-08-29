@@ -1,0 +1,45 @@
+{
+  "case_id": "CASE-2025-0001",
+  "form_type": "ACORD 130",
+  "submission_date": "2025-06-15",
+  "carrier": "Acme Insurance Co.",
+  "insured": {
+    "id": "party-1",
+    "role": "insured",
+    "name": "Blue Ridge Logistics LLC",
+    "tax_id": "12-3456789",
+    "address": "100 Trucker Way, Flagstaff, AZ 86001"
+  },
+  "parties": [
+    {
+      "id": "party-1",
+      "role": "insured",
+      "name": "Blue Ridge Logistics LLC",
+      "tax_id": "12-3456789",
+      "address": "100 Trucker Way, Flagstaff, AZ 86001"
+    }
+  ],
+  "vehicles": [
+    {
+      "vin": "1FUJBBGK9YLHA1234",
+      "make": "Freightliner",
+      "model": "Cascadia",
+      "year": 2023
+    },
+    {
+      "vin": "1XKWDB9X17J567890",
+      "make": "Peterbilt",
+      "model": "579",
+      "year": 2022
+    }
+  ],
+  "raw_fields": {
+    "policy_type": "commercial_auto",
+    "fleet_size": 2,
+    "annual_mileage": 250000,
+    "deductible": 1000,
+    "coverage_limit": 1000000,
+    "loss_history": []
+  },
+  "notes": "Sample commercial auto submission for scaffolding."
+}

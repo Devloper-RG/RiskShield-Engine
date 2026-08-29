@@ -1,0 +1,1 @@
+open pdfs in firefox as the data might not render with others

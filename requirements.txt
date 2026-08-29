@@ -1,0 +1,24 @@
+# Google ADK 2.5.0
+google-adk>=2.5.0
+
+# Google GenAI SDK
+google-genai>=2.11.0
+
+# Grounding with Google Search
+google-adk[google-search]
+
+# Data models
+pydantic>=2.7.0
+pydantic-settings>=2.0.0
+
+# Web / parsing stubs & optional cloud PDF parser
+lxml>=5.0.0
+llama-cloud>=0.1.0
+
+# Utilities
+python-dotenv>=1.0.0
+
+# Testing
+pytest>=8.0.0
+
+

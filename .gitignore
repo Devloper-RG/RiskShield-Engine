@@ -1,0 +1,55 @@
+# Python Bytecode & Compiled Files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Backups & Temporary Files
+backup/
+backup_2/
+backup*/
+*_backup/
+*.bak
+*.tmp
+*.swp
+*.swo
+
+# Cache Folders & Tooling Caches
+cache/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Environments & Secrets
+.env
+.env.local
+.env.*.local
+*.env
+!.env.example
+
+# IDE & Editor Configurations
+.vscode/
+.idea/
+*~
+
+# Generated Outputs, Reports & Local Logs
+reports/
+research_logs/
+logs/
+*.log
+
+# OS Specific Files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
