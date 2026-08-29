@@ -91,45 +91,68 @@ python scripts/test_gemini_models.py
 ## 🏗 System Architecture & Workflow Graph
 
 ```text
-                  SBA Form 1919 Application (PDF / MD / TXT / JSON)
-                                          │
-                                          ▼
-                LlamaCloud Agentic Parser -> Canonical SBA Case -> Case KB
-                                          │
-                                          ▼
-             ┌────────────────────────────────────────────────────────┐
-             │ Phase 1: Parallel Initial Vetting                      │
-             │ - Business Vetting Agent (Corporate Standing & UCC)    │
-             │ - Principal Background Agent (Bankruptcies & Lawsuits) │
-             └─────────────────────────┬──────────────────────────────┘
+                     SBA Form 1919 PDF Application
+                                   │
+                                   ▼
+                    LlamaCloud Agentic PDF Parser
+                        (tier="agentic" ➔ MD)
+                                   │
+                                   ▼
+                    Canonical SbaCase Data Model
+                     (Gemini Structured Output)
+                                   │
+                                   ▼
+                          Case Knowledge Base
+                                   │
+                                   ▼
+                  ┌─────────────────────────────────┐
+                  │                                 │◄─────────────────┐
+                  │  Deep Thinker / Planner Agent   │                  │
+                  │ (Evaluates gaps & dispatches)   │                  │
+                  │                                 │                  │
+                  └──────┬───────────────────┬──────┘                  │
+                         │                   │                         │
+             PHASE 1:    │                   │  PHASE 2:               │
+             INITIAL     │                   │  DEEP THINKING          │
+             VETTING     │                   │  GAP ANALYSIS           │
+            (Parallel)   │                   │  (Max 3 Iterations)     │
+               ┌─────────┴─────────┐         │                         │
+               ▼                   ▼         ▼                         │
+     ┌──────────────────┐ ┌──────────────────┐ ┌──────────────────┐    │
+     │ Business Vetting │ │    Principal     │ │   Exploratory    │    │
+     │      Agent       │ │ Background Agent │ │ Financial Agent  │    │
+     │ (SoS, UCC, BBB)  │ │ (SAM, Bankruptcy)│ │(Credit/Risks)    │    │
+     └─────────┬────────┘ └─────────┬────────┘ └─────────┬────────┘    │
+               └─────────┬──────────┘                    │             │
+                         │                               │             │
+                         ▼                               ▼             │
+                  ┌─────────────────────────────────────────┐          │
+                  │    Loan Officer Human-in-the-Loop       │          │
+                  │ - Reviews accumulated research findings │          │
+                  │ - Approves underwriting direction [Y/n] ├──────────┘
+                  │ - Injects custom underwriter notes      │   Loop back
+                  └────────────────────┬────────────────────┘  if unapproved
+                                       │
+                                       │ (When approved or auto-approved)
+                                       ▼
+                         ┌─────────────────────────┐
+                         │ Credit Risk & Evidence  │
+                         │    Synthesis Agent      │
+                         │ (Approve/Decline/SIU)   │
+                         └─────────────┬───────────┘
                                        │
                                        ▼
-             ┌────────────────────────────────────────────────────────┐◄─────────────────┐
-             │ Phase 2: Deep Thinker / Loan Planner Agent             │                  │
-             │ - Evaluates loan vetting evidence & eligibility         │                  │
-             │ - Decides gaps & dispatches Exploratory Financial Agent├──────────────────┘ Loop up to 3x
-             └─────────────────────────┬──────────────────────────────┘                    if gaps detected
-                                       │ (When complete or max 3 runs)
-                                       ▼
-             ┌────────────────────────────────────────────────────────┐
-             │ Phase 3: Loan Officer Human-in-the-Loop Gate           │
-             │ - Interactive review of loan vetting findings [Y/n]    │
-             │ - Allows loan officer custom investigation queries     │
-             └─────────────────────────┬──────────────────────────────┘
+                         ┌─────────────────────────┐
+                         │ Multi-Format Report     │
+                         │     Generator           │
+                         └─────────────┬───────────┘
                                        │
                                        ▼
-             ┌────────────────────────────────────────────────────────┐
-             │ Phase 4: Credit Risk & Evidence Synthesis Agent        │
-             │ (Synthesizes Holistic SBA Loan Underwriting Profile)   │
-             └─────────────────────────┬──────────────────────────────┘
-                                       │
-                                       ▼
-             ┌────────────────────────────────────────────────────────┐
-             │ Phase 5: Formatter Agent                               │
-             └─────────────────────────┬──────────────────────────────┘
-                                       │
-                                       ▼
-          PDF Loan Vetting Report + Structured JSON Output + Log File
+                  ┌────────────────────┴────────────────────┐
+                  ▼                                         ▼
+     Printable Underwriting Reports            Full JSON Execution Audit Trace
+       (reports/*.pdf, html, md)                   (research_logs/*.json)
+
 ```
 
 ---
